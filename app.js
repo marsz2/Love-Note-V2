@@ -52,7 +52,7 @@ function home(){const order=[cur,...D.months.map((_,i)=>i).filter(i=>i!==cur)];c
  $('home').innerHTML=`<div class="nav"><b>${D.intro}</b><a onclick="show('prof')">Profiles</a><a onclick="playMovie()">Our Movie</a><a onclick="note()">Love Note</a><span class="sp"></span><a onclick="show('prof')">${D.months[cur].name} ▾</a></div>
  <div class="hero" style="${first?`background-image:url('${first}')`:'background:linear-gradient(135deg,#5c0710,#1b0b2e)'}"><div><small>SERIES</small><h2>Life of ${D.boy} &amp; ${D.girl}</h2><div><button class="hb w" onclick="playMovie()">▶ Play</button><button class="hb d" onclick="note()">ⓘ More Info</button></div>${cdBox()}<div class="hint">until our anniversary 💍</div></div></div>
  ${order.map(row).join('')}
- <div class="row"><h3>Next Episode</h3><div class="rail"><div class="card next"><b style="color:var(--rose)">S1 · Anniversary 🎉</b><div class="hint">${new Date(D.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>${cdBox()}</div></div></div>
+ <div class="row"><h3>Next Episode</h3><div class="rail"><div class="card next"><b style="color:var(--rose)"> 2nd · Anniversary 🎉</b><div class="hint">${new Date(D.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>${cdBox()}</div></div></div>
  ${recent.length?`<div class="row"><h3>Recently Watched</h3><div class="rail">${recent.map(r=>card(...r)).join('')}</div></div>`:''}<div style="height:60px"></div>`;cdStart=performance.now();tick()}
 window.note=()=>{$('mb').textContent=D.note;$('modal').classList.add('on')};
 let cdStart=0;
