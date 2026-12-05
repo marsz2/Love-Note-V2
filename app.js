@@ -1,5 +1,5 @@
 /* ==========================================================
-   STEP: PASTE YOUR SUPABASE DETAILS HERE
+   STEP: PASTE YOUR SUPABASE DETAILS HERE V4
    Supabase dashboard > Project Settings > API
    ========================================================== */
 const SUPABASE_URL='https://axapmaoabwpschphchtk.supabase.co/';  // <-- Project URL
@@ -28,7 +28,7 @@ window.toggleMusic=()=>{const a=$('au');a.paused?(a.play(),$('mus').textContent=
 /* 3 taps: I / Love / You, then ASCII portrait */
 let taps=0,busy=false;const WORDS=['You are my Janvi💛','You are my Jaan❤️','You are my Jahan🌎'];
 window.tapMe=()=>{if(busy)return;busy=true;const t=$('ft');t.textContent=WORDS[taps];t.classList.remove('go');void t.offsetWidth;t.classList.add('go');$('flash').classList.add('on');
- setTimeout(()=>{$('flash').classList.remove('on');busy=false;taps++;if(taps<3){$('tapb').textContent='Tap me again 💗';$('tapb').classList.add('pulse')}else{taps=0;$('tapb').textContent='Continue →';$('tapb').classList.remove('pulse');ascii()}},1650)};
+ setTimeout(()=>{$('flash').classList.remove('on');busy=false;taps++;if(taps<3){$('tapb').textContent='Tap me again 💗';$('tapb').classList.add('pulse')}else{taps=0;$('tapb').textContent='Continue →';$('tapb').classList.remove('pulse');ascii()}},2900)};
 function ascii(){if(!D.ascii){show('prof');return}const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>show('prof');
  im.onload=()=>{try{show('ascii');$('anext').style.display='none';$('aw').classList.remove('done');$('aimg').src=D.ascii;
   const cols=innerWidth<600?70:110,asp=im.height/im.width,cw=Math.min(.94*innerWidth/cols,.7*innerHeight/(cols*asp)),fs=cw/.6,rows=Math.round(cols*asp*.6);
@@ -43,9 +43,9 @@ function ascii(){if(!D.ascii){show('prof');return}const im=new Image();im.crossO
 function intro(){$('it').textContent=D.intro;show('intro');setTimeout(()=>{$('nt').textContent=D.note;show('note');profiles()},3500)}
 const imgs=i=>D.months[i].items.filter(x=>x.type==='image');
 function profiles(){$('pl').innerHTML=D.months.map((m,i)=>{const a=m.avatar||(imgs(i)[0]||{}).url;return`<div class="pf" onclick="openProfile(${i})"><div style="${a?`background-image:url('${a}')`:`background:hsl(${340+i*40},70%,45%)`}">${a?'':'💖'}</div><span>${m.name}</span></div>`}).join('')}
-window.openProfile=i=>{cur=i;home();show('home')};
-const card=(i,j,it)=>`<div class="card" onclick="openV(${i},${j})">${it.type==='video'?`<video src="${it.url}#t=0.5" class="q${it.rot||0}" style="--r:${it.rot||0}deg" muted preload="metadata"></video><i>▶</i>`:`<img src="${it.url}" loading="lazy">`}</div>`;
-const row=i=>`<div class="row"><h3>${D.months[i].name}</h3><div class="rail">${D.months[i].items.map((it,j)=>card(i,j,it)).join('')||'<div class="empty">Memories coming soon… 💭</div>'}</div></div>`;
+window.openProfile=i=>{cur=i;history.pushState({k:'h'},'');home();show('home')};
+const card=(i,j,it)=>`<div class="card" onclick="openV(${i},${j})">${it.type==='video'?`<video src="${it.url}#t=0.5" class="q${it.rot||0}" style="--r:${it.rot||0}deg" muted loop playsinline preload="metadata"></video>`:`<img src="${it.url}" loading="lazy">`}</div>`;
+const row=i=>`<div class="row"><h3>${D.months[i].name}</h3>${car(i)}<div class="rail">${D.months[i].items.map((it,j)=>card(i,j,it)).join('')||'<div class="empty">Memories coming soon… 💭</div>'}</div></div>`;
 const cdBox=()=>`<div class="cd"><div><b data-c="d">0</b>days</div><div><b data-c="h">0</b>hrs</div><div><b data-c="m">0</b>min</div><div><b data-c="s">0</b>sec</div></div>`;
 function home(){const order=[cur,...D.months.map((_,i)=>i).filter(i=>i!==cur)];const first=(imgs(cur)[0]||D.months.flatMap((_,i)=>imgs(i))[0]||{}).url;
  const recent=D.months.flatMap((m,i)=>m.items.map((it,j)=>[i,j,it])).slice(-12).reverse();
@@ -53,21 +53,32 @@ function home(){const order=[cur,...D.months.map((_,i)=>i).filter(i=>i!==cur)];c
  <div class="hero" style="${first?`background-image:url('${first}')`:'background:linear-gradient(135deg,#5c0710,#1b0b2e)'}"><div><small>SERIES</small><h2>Life of ${D.boy} &amp; ${D.girl}</h2><div><button class="hb w" onclick="playMovie()">▶ Play</button><button class="hb d" onclick="note()">ⓘ More Info</button></div>${cdBox()}<div class="hint">until our anniversary 💍</div></div></div>
  ${order.map(row).join('')}
  <div class="row"><h3>Next Episode</h3><div class="rail"><div class="card next"><b style="color:var(--rose)"> 2nd · Anniversary 🎉</b><div class="hint">${new Date(D.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>${cdBox()}</div></div></div>
- ${recent.length?`<div class="row"><h3>Recently Watched</h3><div class="rail">${recent.map(r=>card(...r)).join('')}</div></div>`:''}<div style="height:60px"></div>`;cdStart=performance.now();tick()}
-window.note=()=>{$('mb').textContent=D.note;$('modal').classList.add('on')};
+ ${recent.length?`<div class="row"><h3>Recently Watched</h3><div class="rail">${recent.map(r=>card(...r)).join('')}</div></div>`:''}<div style="height:60px"></div>`;cdStart=performance.now();tick();watchVideos()}
+window.note=()=>{history.pushState({k:'m'},'');$('mb').textContent=D.note;$('modal').classList.add('on')};
 let cdStart=0;
 function tick(){const t=new Date(D.date+'T00:00:00+05:30')-Date.now();const v=t<=0?[0,0,0,0]:[t/864e5|0,t/36e5%24|0,t/6e4%60|0,t/1e3%60|0];
  const p=Math.min(1,(performance.now()-cdStart)/3500),ez=1-(1-p)**3,off=[500,90,90,90];
  document.querySelectorAll('[data-c]').forEach(e=>{const k='dhms'.indexOf(e.dataset.c);e.textContent=Math.max(0,Math.round(v[k]+off[k]*(1-ez)))});
  document.querySelectorAll('.hint').forEach(e=>{if(t<=0&&e.textContent.startsWith('until'))e.textContent='Happy Anniversary! 🎉❤️'})}
 setInterval(tick,50);
-window.openV=(i,j)=>{const v=$('viewer');v.innerHTML=D.months[i].items.map(it=>`<div class="rl">${it.type==='video'?`<video src="${it.url}" class="q${it.rot||0}" style="--r:${it.rot||0}deg" loop playsinline controls></video>`:`<img src="${it.url}">`}</div>`).join('');v.classList.add('on');$('x').style.display='block';v.scrollTop=j*innerHeight;
+window.openV=(i,j)=>{const v=$('viewer');v.innerHTML=D.months[i].items.map(it=>`<div class="rl">${it.type==='video'?`<video src="${it.url}" class="q${it.rot||0}" style="--r:${it.rot||0}deg" loop playsinline controls></video>`:`<img src="${it.url}">`}</div>`).join('');history.pushState({k:'v'},'');v.classList.add('on');$('x').style.display='block';v.scrollTop=j*innerHeight;
  const io=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target.querySelector('video');if(vd)e.isIntersecting?vd.play().catch(()=>{}):vd.pause()}),{threshold:.7});v.querySelectorAll('.rl').forEach(r=>io.observe(r))};
-window.closeV=()=>{$('viewer').classList.remove('on');$('viewer').innerHTML='';$('x').style.display='none'};
+window.closeV=(pop)=>{if(pop!==true&&history.state&&history.state.k==='v'){history.back();return}$('viewer').classList.remove('on');$('viewer').innerHTML='';$('x').style.display='none'};
 window.playMovie=()=>{if(!D.movie)return alert('The movie is not uploaded yet 🎬');const m=$('movie'),v=$('mv');m.classList.remove('end');
  $('cri').innerHTML=D.credits.replace(/\[BOY\]/g,D.boy).replace(/\[GIRL\]/g,D.girl).split('\n').filter(Boolean).map(l=>{const[a,b]=l.split('|');return`<b>${a}</b><span>${b||''}</span>`}).join('');
- $('cri').style.animation='none';void $('cri').offsetWidth;$('cri').style.animation='';m.classList.add('on');$('au').pause();v.controls=true;v.src=D.movie;v.play().catch(()=>{});v.onended=()=>{v.controls=false;m.classList.add('end')}};
-window.stopMovie=()=>{$('mv').pause();$('mv').removeAttribute('src');$('movie').classList.remove('on','end');if(D.music&&$('mus').textContent==='🔊')$('au').play().catch(()=>{})};
+ $('cri').style.animation='none';void $('cri').offsetWidth;$('cri').style.animation='';m.classList.add('on');history.pushState({k:'mv'},'');$('au').pause();v.controls=true;v.src=D.movie;v.play().catch(()=>{});v.onplay=()=>m.classList.remove('end');v.onended=()=>m.classList.add('end')};
+window.stopMovie=(pop)=>{if(pop!==true&&history.state&&history.state.k==='mv'){history.back();return}$('mv').pause();$('mv').removeAttribute('src');$('movie').classList.remove('on','end');if(D.music&&$('mus').textContent==='🔊')$('au').play().catch(()=>{})};
+/* back button closes viewer / movie / note instead of leaving the site */
+window.closeModal=(pop)=>{if(pop!==true&&history.state&&history.state.k==='m'){history.back();return}$('modal').classList.remove('on')};
+window.addEventListener('popstate',()=>{const on=id=>$(id).classList.contains('on');if(on('viewer'))closeV(true);else if(on('movie'))stopMovie(true);else if(on('modal'))closeModal(true);else if(on('home'))show('prof')});
+/* thumbnails play when visible */
+let vio;function watchVideos(){vio&&vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.5});document.querySelectorAll('.card video,.sl video').forEach(v=>vio.observe(v))}
+/* carousel per month */
+const car=i=>{const it=D.months[i].items;if(!it.length)return'';return`<div class="car"><div class="slides" id="sl_${i}">${it.map((x,j)=>`<div class="sl" onclick="openV(${i},${j})">${x.type==='video'?`<video src="${x.url}#t=0.5" class="q${x.rot||0}" style="--r:${x.rot||0}deg" muted loop playsinline preload="metadata"></video>`:`<img src="${x.url}" loading="lazy">`}</div>`).join('')}</div><button class="ca l" onclick="slide(${i},-1)">‹</button><button class="ca r" onclick="slide(${i},1)">›</button><div class="cnt" id="ct_${i}">1 / ${it.length}</div></div>`};
+window.slide=(i,d)=>{const s=$('sl_'+i),n=s.children.length;let k=Math.round(s.scrollLeft/s.clientWidth)+d;if(k>=n)k=0;if(k<0)k=n-1;s.scrollTo({left:k*s.clientWidth,behavior:'smooth'})};
+document.addEventListener('scroll',e=>{const s=e.target;if(s.classList&&s.classList.contains('slides')){const c=$('ct_'+s.id.slice(3));if(c)c.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+' / '+s.children.length}},true);
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.car');if(c)c.dataset.t=Date.now()},true);
+setInterval(()=>{if(document.hidden||!$('home').classList.contains('on')||$('viewer').classList.contains('on'))return;document.querySelectorAll('.car').forEach(c=>{if(c.matches(':hover')||Date.now()-(+c.dataset.t||0)<8000)return;const s=c.firstChild;if(s.children.length>1)slide(s.id.slice(3),1)})},5000);
 /* admin */
 async function up(file){const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,'_');const{error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(error)throw new Error(error.message);return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 const kind=f=>f.type.startsWith('video')?'video':'image';const st=t=>{const e=$('st');if(e)e.textContent=t};
