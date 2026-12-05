@@ -38,6 +38,10 @@ textarea{text-align:left;max-width:100%;min-height:110px}
 #flash{background:#000;position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center}#flash.on{display:flex}#flash .t{font-weight:800;font-size:min(24vw,9rem);color:var(--red);text-shadow:0 0 50px #e50914aa}#flash .t.go{animation:z 1.6s ease-in forwards}
 #ascii{background:#000}#ascii canvas{max-width:100%}
 .mini s{position:absolute;bottom:-4px;right:-4px;background:#444;border-radius:50%;width:22px;height:22px;text-align:center;cursor:pointer;text-decoration:none;font-size:.7rem;line-height:22px}.mini div{width:80px!important;height:80px!important}
+.pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 6px 24px #ff4d7955}50%{transform:scale(1.2);box-shadow:0 8px 40px #ff4d79cc}}
+#aw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.6s}#aw canvas{transition:opacity 1.6s}#aw.done img{opacity:1}#aw.done canvas{opacity:0}
+.rl{position:relative}.rl video.q90,.rl video.q270{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(var(--r));max-width:100vh;max-height:100vw}.rl video.q180{transform:rotate(180deg)}
+.card video.q90,.card video.q270{position:absolute;top:50%;left:50%;width:144.4%;height:69.2%;transform:translate(-50%,-50%) rotate(var(--r))}.card video.q180{transform:rotate(180deg)}
 #mus{position:fixed;right:14px;bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:1.2rem;cursor:pointer;display:none}
 #viewer{position:fixed;inset:0;background:#000;z-index:40;display:none;overflow-y:scroll;scroll-snap-type:y mandatory}#viewer.on{display:block}
 .rl{height:100vh;scroll-snap-align:start;display:grid;place-items:center}.rl img,.rl video{max-width:100%;max-height:100%}
@@ -62,7 +66,7 @@ textarea{text-align:left;max-width:100%;min-height:110px}
 <div class="s" id="intro"><div class="t" id="it">Sumanvi</div></div>
 <div class="s" id="note" style="background:radial-gradient(circle at 50% 0,#2a0f1d,var(--bg) 60%)"><h1>A Love Note 💌</h1><div class="note" id="nt"></div><button class="btn" id="tapb" onclick="tapMe()">Continue →</button></div>
 <div id="flash"><div class="t" id="ft"></div></div>
-<div class="s" id="ascii"><canvas id="ac"></canvas><button class="btn" id="anext" style="display:none" onclick="show('prof')">Continue →</button></div>
+<div class="s" id="ascii"><div id="aw" style="position:relative"><canvas id="ac"></canvas><img id="aimg" alt=""></div><button class="btn" id="anext" style="display:none" onclick="show('prof')">Continue →</button></div>
 <div class="s" id="prof"><h2>Who's watching?</h2><div class="profiles" id="pl"></div><button class="mp" onclick="adminLogin()">MANAGE PROFILES</button></div>
 <div class="s" id="home"></div>
 <div id="viewer"></div><button id="x" onclick="closeV()">✕</button>
