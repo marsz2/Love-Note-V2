@@ -1,5 +1,5 @@
 /* ==========================================================
-   STEP: PASTE YOUR SUPABASE DETAILS HERE V4
+   STEP: PASTE YOUR SUPABASE DETAILS HERE  V5
    Supabase dashboard > Project Settings > API
    ========================================================== */
 const SUPABASE_URL='https://axapmaoabwpschphchtk.supabase.co/';  // <-- Project URL
@@ -45,7 +45,7 @@ const imgs=i=>D.months[i].items.filter(x=>x.type==='image');
 function profiles(){$('pl').innerHTML=D.months.map((m,i)=>{const a=m.avatar||(imgs(i)[0]||{}).url;return`<div class="pf" onclick="openProfile(${i})"><div style="${a?`background-image:url('${a}')`:`background:hsl(${340+i*40},70%,45%)`}">${a?'':'💖'}</div><span>${m.name}</span></div>`}).join('')}
 window.openProfile=i=>{cur=i;history.pushState({k:'h'},'');home();show('home')};
 const card=(i,j,it)=>`<div class="card" onclick="openV(${i},${j})">${it.type==='video'?`<video src="${it.url}#t=0.5" class="q${it.rot||0}" style="--r:${it.rot||0}deg" muted loop playsinline preload="metadata"></video>`:`<img src="${it.url}" loading="lazy">`}</div>`;
-const row=i=>`<div class="row"><h3>${D.months[i].name}</h3>${car(i)}<div class="rail">${D.months[i].items.map((it,j)=>card(i,j,it)).join('')||'<div class="empty">Memories coming soon… 💭</div>'}</div></div>`;
+const row=i=>`<div class="row"><h3>${D.months[i].name}</h3><div class="rail">${D.months[i].items.map((it,j)=>card(i,j,it)).join('')||'<div class="empty">Memories coming soon… 💭</div>'}</div></div>`;
 const cdBox=()=>`<div class="cd"><div><b data-c="d">0</b>days</div><div><b data-c="h">0</b>hrs</div><div><b data-c="m">0</b>min</div><div><b data-c="s">0</b>sec</div></div>`;
 function home(){const order=[cur,...D.months.map((_,i)=>i).filter(i=>i!==cur)];const first=(imgs(cur)[0]||D.months.flatMap((_,i)=>imgs(i))[0]||{}).url;
  const recent=D.months.flatMap((m,i)=>m.items.map((it,j)=>[i,j,it])).slice(-12).reverse();
@@ -73,12 +73,12 @@ window.closeModal=(pop)=>{if(pop!==true&&history.state&&history.state.k==='m'){h
 window.addEventListener('popstate',()=>{const on=id=>$(id).classList.contains('on');if(on('viewer'))closeV(true);else if(on('movie'))stopMovie(true);else if(on('modal'))closeModal(true);else if(on('home'))show('prof')});
 /* thumbnails play when visible */
 let vio;function watchVideos(){vio&&vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.5});document.querySelectorAll('.card video,.sl video').forEach(v=>vio.observe(v))}
-/* carousel per month */
-const car=i=>{const it=D.months[i].items;if(!it.length)return'';return`<div class="car"><div class="slides" id="sl_${i}">${it.map((x,j)=>`<div class="sl" onclick="openV(${i},${j})">${x.type==='video'?`<video src="${x.url}#t=0.5" class="q${x.rot||0}" style="--r:${x.rot||0}deg" muted loop playsinline preload="metadata"></video>`:`<img src="${x.url}" loading="lazy">`}</div>`).join('')}</div><button class="ca l" onclick="slide(${i},-1)">‹</button><button class="ca r" onclick="slide(${i},1)">›</button><div class="cnt" id="ct_${i}">1 / ${it.length}</div></div>`};
-window.slide=(i,d)=>{const s=$('sl_'+i),n=s.children.length;let k=Math.round(s.scrollLeft/s.clientWidth)+d;if(k>=n)k=0;if(k<0)k=n-1;s.scrollTo({left:k*s.clientWidth,behavior:'smooth'})};
-document.addEventListener('scroll',e=>{const s=e.target;if(s.classList&&s.classList.contains('slides')){const c=$('ct_'+s.id.slice(3));if(c)c.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+' / '+s.children.length}},true);
-document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.car');if(c)c.dataset.t=Date.now()},true);
-setInterval(()=>{if(document.hidden||!$('home').classList.contains('on')||$('viewer').classList.contains('on'))return;document.querySelectorAll('.car').forEach(c=>{if(c.matches(':hover')||Date.now()-(+c.dataset.t||0)<8000)return;const s=c.firstChild;if(s.children.length>1)slide(s.id.slice(3),1)})},5000);
+/* each month row moves to the next thumbnail every 3 seconds */
+document.addEventListener('pointerdown',e=>{const r=e.target.closest&&e.target.closest('.rail');if(r)r.dataset.t=Date.now()},true);
+setInterval(()=>{if(document.hidden||!$('home').classList.contains('on')||$('viewer').classList.contains('on'))return;
+ document.querySelectorAll('.rail').forEach(r=>{if(r.matches(':hover')||Date.now()-(+r.dataset.t||0)<6000)return;const c=[...r.children];if(c.length<2||r.scrollWidth<=r.clientWidth+2)return;
+  const rl=r.getBoundingClientRect().left,end=r.scrollLeft+r.clientWidth>=r.scrollWidth-2,n=c.find(k=>k.getBoundingClientRect().left>rl+4);
+  r.scrollTo({left:end||!n?0:r.scrollLeft+n.getBoundingClientRect().left-rl,behavior:'smooth'})})},3000);
 /* admin */
 async function up(file){const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,'_');const{error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(error)throw new Error(error.message);return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 const kind=f=>f.type.startsWith('video')?'video':'image';const st=t=>{const e=$('st');if(e)e.textContent=t};
