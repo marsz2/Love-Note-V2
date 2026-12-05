@@ -26,7 +26,7 @@ window.adminLogin=async()=>{const i=prompt('Admin ID'),p=i&&prompt('Admin passwo
 function startMusic(){const a=$('au');if(!D.music){$('mus').style.display='none';return}a.src=D.music;a.volume=.5;a.play().catch(()=>{});$('mus').style.display='block'}
 window.toggleMusic=()=>{const a=$('au');a.paused?(a.play(),$('mus').textContent='🔊'):(a.pause(),$('mus').textContent='🔇')};
 /* 3 taps: I / Love / You, then ASCII portrait */
-let taps=0,busy=false;const WORDS=['You are my Janvi💛','You are my Jaan❤
+let taps=0,busy=false;const WORDS=['You are my Janvi💛','You are my Jaan❤️
 ','You are my Jahan🌎'];
 window.tapMe=()=>{if(busy)return;busy=true;const t=$('ft');t.textContent=WORDS[taps];t.classList.remove('go');void t.offsetWidth;t.classList.add('go');$('flash').classList.add('on');
  setTimeout(()=>{$('flash').classList.remove('on');busy=false;taps++;if(taps<3){$('tapb').textContent='Tap me again 💗';$('tapb').classList.add('pulse')}else{taps=0;$('tapb').textContent='Continue →';$('tapb').classList.remove('pulse');ascii()}},1650)};
