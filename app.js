@@ -1,5 +1,5 @@
 /* ==========================================================
-   STEP: PASTE YOUR SUPABASE DETAILS HERE  V6
+   STEP: PASTE YOUR SUPABASE DETAILS HERE  V7
    Supabase dashboard > Project Settings > API
    ========================================================== */
 const SUPABASE_URL='https://axapmaoabwpschphchtk.supabase.co/';  // <-- Project URL
@@ -27,9 +27,11 @@ window.adminLogin=async()=>{const i=prompt('Admin ID'),p=i&&prompt('Admin passwo
 function startMusic(){const a=$('au');if(!D.music){$('mus').style.display='none';return}a.src=D.music;a.volume=.5;a.play().catch(()=>{});$('mus').style.display='block'}
 window.toggleMusic=()=>{const a=$('au');a.paused?(a.play(),$('mus').textContent='🔊'):(a.pause(),$('mus').textContent='🔇')};
 /* 3 taps: I / Love / You, then ASCII portrait */
+const STAGES=[{h:'A Love Note 💌'},{h:'Our beautiful movie 🎬',t:'Loading… your movie is getting ready 🍿',p:40},{h:'Just one step away ✨',t:'Almost there… get ready for something special 💗',p:88}];
+function stage(n){const s=STAGES[n],f=$('barf');$('nh').textContent=s.h;$('nt').textContent=n?s.t:D.note;$('bar').style.display=n?'block':'none';f.style.transition='none';f.style.width='0';void f.offsetWidth;f.style.transition=''}
 let taps=0,busy=false;const WORDS=['You are my Janvi💛','You are my Jaan❤️','You are my Jahan🌎'];
-window.tapMe=()=>{if(busy)return;busy=true;const t=$('ft');t.textContent=WORDS[taps];t.classList.remove('go');void t.offsetWidth;t.classList.add('go');$('flash').classList.add('on');
- setTimeout(()=>{$('flash').classList.remove('on');busy=false;taps++;if(taps<3){$('tapb').textContent='Tap me again 💗';$('tapb').classList.add('pulse');$('bear').classList.add('on')}else{taps=0;$('bear').classList.remove('on');$('tapb').textContent='Continue →';$('tapb').classList.remove('pulse');ascii()}},2900)};
+window.tapMe=()=>{if(busy)return;busy=true;const t=$('ft');t.textContent=WORDS[taps];t.classList.remove('go');void t.offsetWidth;t.classList.add('go');$('flash').classList.add('on');if(taps<2)stage(taps+1);
+ setTimeout(()=>{$('flash').classList.remove('on');busy=false;taps++;if(taps<3){const p=STAGES[taps].p;setTimeout(()=>$('barf').style.width=p+'%',80);$('tapb').textContent='Tap me again 💗';$('tapb').classList.add('pulse');$('bear').classList.add('on')}else{taps=0;$('bear').classList.remove('on');$('tapb').textContent='Continue →';$('tapb').classList.remove('pulse');ascii()}},2900)};
 function ascii(){if(!D.ascii){show('prof');return}const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>show('prof');
  im.onload=()=>{try{show('ascii');$('anext').style.display='none';$('aw').classList.remove('done');$('aimg').src=D.ascii;
   const cols=innerWidth<600?70:110,asp=im.height/im.width,cw=Math.min(.94*innerWidth/cols,.7*innerHeight/(cols*asp)),fs=cw/.6,rows=Math.round(cols*asp*.6);
@@ -41,7 +43,7 @@ function ascii(){if(!D.ascii){show('prof');return}const im=new Image();im.crossO
   const t0=performance.now();(function f(n){const t=n-t0;x.clearRect(0,0,W,H);
    for(const k of cells){if(t>=k.at){x.fillStyle=k.col;x.fillText(k.ch,k.x,k.y)}else if(t>k.at-700){x.fillStyle='#ff4d79';x.fillText(R[1+Math.random()*(R.length-1)|0],k.x,k.y)}}
    if(t<3900)requestAnimationFrame(f);else{$('aw').classList.add('done');setTimeout(()=>$('anext').style.display='block',1700)}})(t0)}catch(e){show('prof')}};im.src=D.ascii}
-function intro(){$('it').textContent=D.intro;show('intro');setTimeout(()=>{$('nt').textContent=D.note;show('note');profiles()},3500)}
+function intro(){$('it').textContent=D.intro;show('intro');setTimeout(()=>{taps=0;busy=false;stage(0);$('bear').classList.remove('on');$('tapb').classList.remove('pulse');$('tapb').textContent='Continue →';show('note');profiles()},3500)}
 const imgs=i=>D.months[i].items.filter(x=>x.type==='image');
 function profiles(){$('pl').innerHTML=D.months.map((m,i)=>{const a=m.avatar||(imgs(i)[0]||{}).url;return`<div class="pf" onclick="openProfile(${i})"><div style="${a?`background-image:url('${a}')`:`background:hsl(${340+i*40},70%,45%)`}">${a?'':'💖'}</div><span>${m.name}</span></div>`}).join('')}
 window.openProfile=i=>{cur=i;history.pushState({k:'h'},'');home();show('home');if(D.music&&$('mus').textContent==='🔊')$('au').play().catch(()=>{});setTimeout(initRails,60)};
@@ -94,8 +96,8 @@ window.openAdmin=()=>{$('ap').innerHTML=`<button class="btn g" onclick="show('lo
 <h3>🖼️ ASCII portrait photo ${D.ascii?'✓':''}</h3><input type="file" accept="image/*" onchange="setF('ascii',this.files[0])">
 <h3>Credits (Role|Name per line; [BOY] [GIRL] auto-fill)</h3><textarea id="a_c" style="min-height:220px">${D.credits}</textarea>
 <h3>📅 Months / profiles</h3>${D.months.map((m,i)=>`<div style="background:var(--card);padding:14px;border-radius:14px;margin:10px 0"><input value="${m.name}" onchange="D_().months[${i}].name=this.value">
-<div class="mini">${m.items.map((it,j)=>`<div>${it.type==='video'?`<video src="${it.url}#t=.5" style="transform:rotate(${it.rot||0}deg)"></video>`:`<img src="${it.url}">`}<u onclick="delItem(${i},${j})">×</u><s onclick="rotItem(${i},${j})">🔄</s></div>`).join('')}</div>
-<p class="hint">Add photos / videos:</p><input type="file" multiple accept="image/*,video/*" onchange="addFiles(${i},this.files)">
+<div class="mini">${m.items.map((it,j)=>`<div data-j="${j}">${it.type==='video'?`<video src="${it.url}#t=.5" style="transform:rotate(${it.rot||0}deg)"></video>`:`<img src="${it.url}">`}<b class="h" onpointerdown="dragStart(event,${i},${j})">⠿</b><em>${j+1}</em><u onclick="delItem(${i},${j})">×</u><s onclick="rotItem(${i},${j})">🔄</s></div>`).join('')}</div>
+<p class="hint">Drag ⠿ to reorder · Add photos / videos:</p><input type="file" multiple accept="image/*,video/*" onchange="addFiles(${i},this.files)">
 <p class="hint">Profile picture (optional):</p><input type="file" accept="image/*" onchange="setAv(${i},this.files[0])"><button class="btn g" onclick="delMonth(${i})">Delete month</button></div>`).join('')}
 <button class="btn g" onclick="D_().months.push({name:'New Month',items:[]});save()">+ Add month</button><br><button class="btn" onclick="save()">💾 Save everything</button>`;show('adm')};
 window.setF=async(k,f)=>{if(!f)return;try{st('Uploading…');D[k]=await up(f);await save()}catch(e){st(e.message)}};
@@ -105,6 +107,11 @@ const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonym
 window.rotItem=async(i,j)=>{try{st('Rotating…');const it=D.months[i].items[j];if(it.type==='video'){it.rot=((it.rot||0)+90)%360;await save();return}const im=await loadImg(it.url),s=Math.min(1,4096/Math.max(im.naturalWidth,im.naturalHeight)),w=im.naturalWidth*s,h=im.naturalHeight*s;
  const c=document.createElement('canvas');c.width=h;c.height=w;const x=c.getContext('2d');x.translate(h/2,w/2);x.rotate(Math.PI/2);x.drawImage(im,-w/2,-h/2,w,h);
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));it.url=await up(new File([b],'rotated.jpg',{type:'image/jpeg'}));await save()}catch(e){st('Rotate failed: '+e.message)}};
+window.dragStart=(e,i,j)=>{e.preventDefault();const el=e.target.parentElement,sx=e.clientX,sy=e.clientY;let over=null;el.classList.add('drag');
+ const mv=ev=>{el.style.transform=`translate(${ev.clientX-sx}px,${ev.clientY-sy}px)`;const t=document.elementFromPoint(ev.clientX,ev.clientY),th=t&&t.closest&&t.closest('.mini>div');if(over)over.classList.remove('over');over=th&&th!==el&&th.parentElement===el.parentElement?th:null;if(over)over.classList.add('over')};
+ const end=async ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);el.classList.remove('drag');el.style.transform='';if(over)over.classList.remove('over');
+  if(ev.type==='pointerup'&&over){const j2=+over.dataset.j,items=D.months[i].items,[m]=items.splice(j,1);items.splice(j2,0,m);await save()}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end)};
 window.delItem=(i,j)=>{D.months[i].items.splice(j,1);save()};window.delMonth=i=>{if(confirm('Delete this month?')){D.months.splice(i,1);save()}};
 window.save=async()=>{const g=id=>$(id).value;if($('a_n')){D.note=g('a_n');D.boy=g('a_b');D.girl=g('a_g');D.intro=g('a_i');D.date=g('a_d')||D.date;D.credits=g('a_c')}
  try{await saveRemote();profiles();openAdmin();st('Saved ✓')}catch(e){alert(e.message)}};
