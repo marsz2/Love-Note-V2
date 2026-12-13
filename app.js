@@ -27,7 +27,7 @@ window.adminLogin=async()=>{const i=prompt('Admin ID'),p=i&&prompt('Admin passwo
 function startMusic(){const a=$('au');if(!D.music){$('mus').style.display='none';return}a.src=D.music;a.volume=.5;a.play().catch(()=>{});$('mus').style.display='block'}
 window.toggleMusic=()=>{const a=$('au');a.paused?(a.play(),$('mus').textContent='🔊'):(a.pause(),$('mus').textContent='🔇')};
 /* 3 taps: I / Love / You, then ASCII portrait */
-const STAGES=[{h:'A Love Note 💌'},{h:'Our beautiful movie 🎬',t:'Loading… your movie is getting ready 🍿',p:40},{h:'Just one step away ✨',t:'Almost there… get ready for something special 💗',p:88}];
+const STAGES=[{h:'A Love Note 💌'},{h:'Our beautiful movie 🎬',t:'Loading... our movie is getting ready 🍿',p:40},{h:'Just one step away ✨',t:'Almost there… get ready for something special 💗',p:88}];
 function stage(n){const s=STAGES[n],f=$('barf');$('nh').textContent=s.h;$('nt').textContent=n?s.t:D.note;$('bar').style.display=n?'block':'none';f.style.transition='none';f.style.width='0';void f.offsetWidth;f.style.transition=''}
 let taps=0,busy=false;const WORDS=['You are my Janvi💛','You are my Jaan❤️','You are my Jahan🌎'];
 window.tapMe=()=>{if(busy)return;busy=true;const t=$('ft');t.textContent=WORDS[taps];t.classList.remove('go');void t.offsetWidth;t.classList.add('go');$('flash').classList.add('on');if(taps<2)stage(taps+1);
